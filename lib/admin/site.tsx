@@ -1,7 +1,7 @@
 // /admin do site ViaMob360: marca, menu, perfis e cadastros (o resto vem do kit do monorepo — scripts/copiar-admin-site.py).
 // As MESMAS coleções e permissões (menu.site.*) do admsite360 e do grupo "Site público" do painel ViaMob360: o conteúdo pode
 // ser editado aqui, lá ou no admsite360. Campos = os que o site lê (lib/data.ts); o que não está no formulário é preservado.
-import { BookOpen, Gauge, HelpCircle, Inbox, Megaphone, Settings, UserCog, Users } from "lucide-react";
+import { BookOpen, Gauge, HelpCircle, Inbox, Megaphone, Palette, Settings, UserCog, Users } from "lucide-react";
 import { cadastrosNucleo, PERMISSAO_GRUPOS, PERMISSAO_PAINEL, PERMISSAO_USUARIOS } from "./nucleo";
 import type { Cadastro, Campo, Opcao, SiteAdmin } from "./tipos";
 
@@ -144,9 +144,13 @@ export const SITE_ADMIN: SiteAdmin = {
     ] },
     { grupo: "Configurações", itens: [
       { href: "/admin/configuracao", rotulo: "Configuração do site", permissao: P.configuracao, icone: <Settings size={18} /> },
+      { href: "/admin/modelos", rotulo: "Modelos e fontes", permissao: P.configuracao, icone: <Palette size={18} /> },
       { href: "/admin/usuarios", rotulo: "Usuários", permissao: PERMISSAO_USUARIOS, icone: <Users size={18} /> },
       { href: "/admin/grupos", rotulo: "Grupos de permissões", permissao: PERMISSAO_GRUPOS, icone: <UserCog size={18} /> },
     ] },
   ],
   cadastros: [...CADASTROS, ...cadastrosNucleo(PERMISSOES, PERFIS)],
 };
+
+// permissão da aba Modelos e fontes (kit — components/admin/ModelosSite.tsx)
+export const PERMISSAO_MODELOS = P.configuracao;

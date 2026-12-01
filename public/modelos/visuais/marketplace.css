@@ -1,0 +1,56 @@
+/* Modelo "Marketplace" (Builder360) — gerado por scripts/copiar-modelos-site.py; não editar aqui. */
+.site-modelo { --raio-cartao: 14px; --raio-botao: 12px; }
+html[data-tema="claro"] .site-modelo { --tinta: color-mix(in srgb, var(--blue) 9%, #fff); --tinta2: color-mix(in srgb, var(--green) 11%, #fff); --texto2: color-mix(in srgb, var(--ink) 80%, #fff); --fundo-site: #fff; --sup: #fff; --line: color-mix(in srgb, var(--blue) 12%, #e9edf2); --bg: color-mix(in srgb, var(--blue) 4%, #f7f8fa); --shadow: 0 12px 32px color-mix(in srgb, var(--navy) 14%, transparent); background: var(--fundo-site); }
+html[data-tema="claro"] .site-modelo { background: var(--fundo-site, #fff); }
+.site-modelo .btn { border-radius: var(--raio-botao); }
+html[data-tema="claro"] .site-modelo .btn-primary { background: linear-gradient(135deg, var(--blue), color-mix(in srgb, var(--blue) 72%, #fff)); box-shadow: 0 8px 20px color-mix(in srgb, var(--blue) 26%, transparent); }
+html[data-tema="claro"] .site-modelo .btn-outline { background: var(--sup); border-color: color-mix(in srgb, var(--blue) 30%, #d0d5dd); }
+html[data-tema="claro"] .site-modelo .links a, html[data-tema="claro"] .site-modelo .links button, html[data-tema="claro"] .site-modelo .busca { color: var(--ink); }
+html[data-tema="claro"] .site-modelo .hero { background: var(--tinta); }
+html[data-tema="claro"] .site-modelo .hero p, html[data-tema="claro"] .site-modelo .chip { color: var(--texto2); }
+html[data-tema="claro"] .site-modelo .chip-ic { background: var(--tinta); }
+html[data-tema="claro"] .site-modelo .chips .chip:nth-child(2) .chip-ic { background: var(--tinta2); }
+html[data-tema="claro"] .site-modelo .hero-numeros { background: color-mix(in srgb, var(--navy) 86%, transparent); }
+html[data-tema="claro"] .site-modelo .numero div > span { color: color-mix(in srgb, #fff 78%, var(--blue)); }
+html[data-tema="claro"] .site-modelo .card8, html[data-tema="claro"] .site-modelo .card, html[data-tema="claro"] .site-modelo .step, html[data-tema="claro"] .site-modelo .panel, html[data-tema="claro"] .site-modelo .tripla-card, html[data-tema="claro"] .site-modelo details, html[data-tema="claro"] .site-modelo .cidade, html[data-tema="claro"] .site-modelo .logo-item, html[data-tema="claro"] .site-modelo .chat-painel { background: var(--sup); }
+.site-modelo .card8 { border-radius: var(--raio-cartao); }
+html[data-tema="claro"] .site-modelo .card8.destaque { background: color-mix(in srgb, #e8384a 6%, var(--sup)); }
+html[data-tema="claro"] .site-modelo .icon-circ, html[data-tema="claro"] .site-modelo .icon-circ.azul { background: var(--blue); }
+html[data-tema="claro"] .site-modelo .icon-circ.verde { background: var(--green); }
+html[data-tema="claro"] .site-modelo .icon-circ.roxo { background: color-mix(in srgb, var(--blue) 55%, var(--green)); }
+html[data-tema="claro"] .site-modelo .icon-circ.laranja { background: color-mix(in srgb, var(--green) 60%, #f59f00); }
+html[data-tema="claro"] .site-modelo .icon-circ.cinza { background: color-mix(in srgb, var(--navy) 80%, #fff); }
+html[data-tema="claro"] .site-modelo .tag { background: var(--tinta); }
+html[data-tema="claro"] .site-modelo .dot { background: var(--tinta2); color: var(--green2); }
+html[data-tema="claro"] .site-modelo .check, html[data-tema="claro"] .site-modelo .markdown-body, html[data-tema="claro"] .site-modelo .campo, html[data-tema="claro"] .site-modelo .aceite { color: var(--texto2); }
+html[data-tema="claro"] .site-modelo .categoria, html[data-tema="claro"] .site-modelo .contato-item { background: var(--tinta); border-color: var(--line); }
+html[data-tema="claro"] .site-modelo .panel-head { background: linear-gradient(135deg, var(--blue2), var(--blue)); }
+html[data-tema="claro"] .site-modelo .card-noticia .sem-img { background: linear-gradient(120deg, var(--tinta), var(--tinta2)); }
+html[data-tema="claro"] .site-modelo .step::before { color: var(--tinta); }
+html[data-tema="claro"] .site-modelo .online, html[data-tema="claro"] .site-modelo .ic-central { background: var(--tinta2); }
+html[data-tema="claro"] .site-modelo .safety { background: linear-gradient(135deg, var(--navy), var(--blue2)); }
+html[data-tema="claro"] .site-modelo .section.safety .eyebrow, html[data-tema="claro"] .site-modelo .eyebrow.claro { color: color-mix(in srgb, var(--blue) 35%, #fff); }
+html[data-tema="claro"] .site-modelo .safety .section-head p, html[data-tema="claro"] .site-modelo .safety-card p { color: color-mix(in srgb, #fff 82%, var(--blue)); }
+html[data-tema="claro"] .site-modelo .cta, html[data-tema="claro"] .site-modelo .pagina-cab { background: linear-gradient(120deg, var(--tinta), var(--tinta2)); border-color: var(--line); }
+html[data-tema="claro"] .site-modelo .pagina-cab.com-imagem { background: linear-gradient(90deg, color-mix(in srgb, var(--fundo-site) 92%, transparent), color-mix(in srgb, var(--fundo-site) 70%, transparent) 60%, color-mix(in srgb, var(--fundo-site) 35%, transparent)), var(--cab-img) center/cover; }
+html[data-tema="claro"] .site-modelo .busca-faq input, html[data-tema="claro"] .site-modelo .campo input, html[data-tema="claro"] .site-modelo .campo select, html[data-tema="claro"] .site-modelo .campo textarea, html[data-tema="claro"] .site-modelo .chat-input input { border-color: var(--line); background: var(--sup); }
+html[data-tema="claro"] .site-modelo .chat-head { background: linear-gradient(135deg, var(--blue), var(--blue2)); }
+html[data-tema="claro"] .site-modelo .chat-painel .bubble.user { background: var(--blue); }
+html[data-tema="claro"] .site-modelo .bubble.user { background: var(--tinta2); }
+html[data-tema="claro"] .site-modelo .chat-painel .quick button, html[data-tema="claro"] .site-modelo .quick button { background: var(--tinta); border-color: var(--line); color: var(--blue2); }
+html[data-tema="claro"] .site-modelo footer a, html[data-tema="claro"] .site-modelo footer p, html[data-tema="claro"] .site-modelo footer button { color: color-mix(in srgb, #fff 72%, var(--navy)); }
+html[data-tema="claro"] .site-modelo .copy, html[data-tema="claro"] .site-modelo .copy a { color: color-mix(in srgb, #fff 55%, var(--navy)); }
+.site-modelo { --fonte-titulo: "Outfit", "Segoe UI", sans-serif; --fonte-texto: "Outfit", "Segoe UI", sans-serif; }
+.site-modelo { --raio-cartao: 20px; --raio-botao: 999px; --radius: 22px; }
+html[data-tema="claro"] .site-modelo { --bg: #fff8f1; }
+.site-modelo .hero h1 { font-size: 58px; letter-spacing: -.03em; }
+html[data-tema="claro"] .site-modelo .hero h1 { color: var(--navy); }
+html[data-tema="claro"] .site-modelo .hero h1 .g { color: var(--blue); }
+html[data-tema="claro"] .site-modelo .card8 { box-shadow: 0 8px 24px rgba(31, 41, 55, .06); }
+.site-modelo .card8:hover { transform: translateY(-4px); }
+.site-modelo .card8 .card-imagem { aspect-ratio: 16/11; }
+html[data-tema="claro"] .site-modelo .card8 .saiba { color: var(--green2); }
+.site-modelo .icon-circ { border-radius: 16px; }
+.site-modelo .tag { border-radius: 999px; }
+html[data-tema="claro"] .site-modelo .tag { background: var(--tinta2); color: var(--green2); }
+.site-modelo .cta { border-radius: 32px; }

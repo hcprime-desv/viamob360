@@ -19,6 +19,8 @@ export default async function PublicLayout({ children }: { children: React.React
     <AoVivoProvider configuracao={configuracao} paginas={paginas} perguntas={perguntas} cidades={cidades}>
       <ChatProvider>
         <FormulariosProvider>
+          {/* site-modelo = onde valem os visuais escolhidos no /admin → Modelos e fontes (só as páginas públicas) */}
+          <div className="site-modelo">
           <div className="topo-fixo">
             <AvisosClient avisosIniciais={avisos} />
             <Header />
@@ -26,6 +28,7 @@ export default async function PublicLayout({ children }: { children: React.React
           <main id="conteudo">{children}</main>
           <Footer />
           <ChatFlutuante />
+          </div>
         </FormulariosProvider>
       </ChatProvider>
     </AoVivoProvider>
