@@ -14,7 +14,7 @@ export default function PaginaConteudo({ inicial, slug }: { inicial: Pagina; slu
   if (!pagina) return <div className="container vazio">Esta página não está mais publicada.</div>;
   return (
     <>
-      <section className="pagina-cab">
+      <section className="pagina-cab com-imagem" style={{ ["--cab-img" as any]: `url('/images/secoes/${["politica-de-privacidade", "termos-de-uso", "politica-de-cookies"].includes(pagina.slug) ? "legal" : "quem-somos"}.jpg')` }}>
         <div className="container">
           <h1>{pagina.titulo}</h1>
           {pagina.resumo && <p>{pagina.resumo}</p>}
