@@ -1,0 +1,8 @@
+/* CÓPIA gerada por scripts/copiar-idioma-site.py — NÃO edite aqui: altere em packages/layout/src/sites/idioma e copie de novo. */
+/* Kit de idiomas dos sites — faixa com as bandeiras acima do topo (copiado para components/idioma/idioma.css) */
+.barra-idioma { background: rgba(0, 0, 0, .18); border-bottom: 1px solid rgba(127, 127, 127, .18); }
+.barra-idioma-in { max-width: 1240px; margin: 0 auto; padding: 3px 18px; display: flex; justify-content: flex-end; }
+.idioma-seletor { display: inline-flex; gap: 6px; align-items: center; }
+.idioma-seletor button { background: none; border: 0; padding: 3px; border-radius: 4px; cursor: pointer; opacity: .55; transition: opacity .15s, transform .15s; line-height: 0; }
+.idioma-seletor button:hover { opacity: 1; transform: translateY(-1px); }
+.idioma-seletor button[aria-pressed="true"] { opacity: 1; outline: 2px solid currentColor; outline-offset: 1px; }

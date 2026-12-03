@@ -17,6 +17,28 @@ type Folha = { token: string; tela: string; formulario: any; dados: any; cta: st
 const negrito = (t?: string) => (t ? t.split(/(\*[^*]+\*)/g).map((p, i) => (p.startsWith("*") && p.endsWith("*") && p.length > 2 ? <b key={i}>{p.slice(1, -1)}</b> : <React.Fragment key={i}>{p}</React.Fragment>)) : null);
 
 /** Cores do SITE no lugar do verde do WhatsApp (balão do visitante, botões, enviar) e o azul-marinho do tema escuro. */
+// IDIOMAS (03/12/2026): os textos fixos do chat seguem o idioma da página (cookie `idioma-site` do seletor de bandeiras); o que
+// vem do motor (mensagens, listas, formulários) já chega traduzido pelo back-end.
+const TEXTOS = {
+  pt: { boasVindas: "Atendimento sigiloso. Mande uma mensagem para começar.", iniciar: "Iniciar atendimento", ola: "Olá", online: "online", fechar: "Fechar chat",
+    localizacao: "📍 Enviar localização", semGps: "Não consegui enviar a localização (navegador sem GPS).", semLocal: "Não foi possível obter a localização. Permita o acesso ou digite o endereço.",
+    verOpcoes: "Ver opções", abrir: "Abrir", formEnviado: "Formulário enviado", contato: "Contato", escolha: "Escolha", formulario: "Formulário", formIndisponivel: "Formulário indisponível.",
+    buscar: "Buscar", opcional: " (opcional)", confirmar: "Confirmar", enviar: "Enviar", continuar: "Continuar", mensagem: "Mensagem", fecharForm: "Fechar" },
+  en: { boasVindas: "Confidential service. Send a message to start.", iniciar: "Start conversation", ola: "Hello", online: "online", fechar: "Close chat",
+    localizacao: "📍 Send location", semGps: "Could not send the location (browser without GPS).", semLocal: "Could not get your location. Allow access or type the address.",
+    verOpcoes: "See options", abrir: "Open", formEnviado: "Form sent", contato: "Contact", escolha: "Choose", formulario: "Form", formIndisponivel: "Form unavailable.",
+    buscar: "Search", opcional: " (optional)", confirmar: "Confirm", enviar: "Send", continuar: "Continue", mensagem: "Message", fecharForm: "Close" },
+  es: { boasVindas: "Atención confidencial. Envíe un mensaje para comenzar.", iniciar: "Iniciar atención", ola: "Hola", online: "en línea", fechar: "Cerrar chat",
+    localizacao: "📍 Enviar ubicación", semGps: "No se pudo enviar la ubicación (navegador sin GPS).", semLocal: "No fue posible obtener la ubicación. Permita el acceso o escriba la dirección.",
+    verOpcoes: "Ver opciones", abrir: "Abrir", formEnviado: "Formulario enviado", contato: "Contacto", escolha: "Elija", formulario: "Formulario", formIndisponivel: "Formulario no disponible.",
+    buscar: "Buscar", opcional: " (opcional)", confirmar: "Confirmar", enviar: "Enviar", continuar: "Continuar", mensagem: "Mensaje", fecharForm: "Cerrar" },
+};
+/** textos fixos no idioma da página (sem cookie = português) */
+export function textosChat() {
+  const i = typeof document !== "undefined" ? document.cookie.match(/(?:^|;\s*)idioma-site=(pt|en|es)/)?.[1] : null;
+  return TEXTOS[(i as keyof typeof TEXTOS) || "pt"];
+}
+
 function paletaDoSite(base: PaletaWhatsapp, cor: string): PaletaWhatsapp {
   const escuro = base.fundo === PALETAS_WHATSAPP.escuro.fundo;
   return escuro
@@ -50,10 +72,10 @@ export default function ChatMotor({ motor, boasVindas, tema, corSite, celular }:
     try { await motor.enviar(contato, e); } finally { setEnviando(false); }
   };
   const localizar = () => {
-    if (!navigator.geolocation) { void enviar({ type: "text", body: "Não consegui enviar a localização (navegador sem GPS)." }); return; }
+    if (!navigator.geolocation) { void enviar({ type: "text", body: textosChat().semGps }); return; }
     navigator.geolocation.getCurrentPosition(
       (p) => void enviar({ type: "location", latitude: p.coords.latitude, longitude: p.coords.longitude, body: `${p.coords.latitude};${p.coords.longitude}` }),
-      () => window.alert("Não foi possível obter a localização. Permita o acesso ou digite o endereço."),
+      () => window.alert(textosChat().semLocal),
       { enableHighAccuracy: true, timeout: 15000 },
     );
   };
@@ -62,10 +84,10 @@ export default function ChatMotor({ motor, boasVindas, tema, corSite, celular }:
   const conversa = (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0, position: "relative", background: W.fundo }}>
       <FundoConversa W={W} rolarPara={itens.length}>
-        <AvisoSistema W={W}>🔒 {boasVindas || "Atendimento sigiloso. Mande uma mensagem para começar."}</AvisoSistema>
+        <AvisoSistema W={W}>🔒 {boasVindas || textosChat().boasVindas}</AvisoSistema>
         {!itens.length ? (
           <div style={{ textAlign: "center", margin: "14px 0" }}>
-            <button type="button" onClick={() => void enviar({ type: "text", body: "Olá" })} style={{ background: W.verde, color: "#fff", border: 0, borderRadius: 20, padding: "9px 18px", fontWeight: 600 }}>Iniciar atendimento</button>
+            <button type="button" onClick={() => void enviar({ type: "text", body: textosChat().ola })} style={{ background: W.verde, color: "#fff", border: 0, borderRadius: 20, padding: "9px 18px", fontWeight: 600 }}>{textosChat().iniciar}</button>
           </div>
         ) : null}
         {itens.map((it) => {
@@ -83,7 +105,7 @@ export default function ChatMotor({ motor, boasVindas, tema, corSite, celular }:
           );
         })}
       </FundoConversa>
-      <RodapeWhatsapp W={W} desabilitado={enviando}
+      <RodapeWhatsapp W={W} desabilitado={enviando} placeholder={textosChat().mensagem}
         aoEnviarTexto={async (t) => { await enviar({ type: "text", body: t }); }}
         aoAnexar={(f) => { setEnviando(true); void motor.enviarArquivo(contato, f).finally(() => setEnviando(false)); }} />
       {folha ? <FormularioSite W={W} folha={folha} aoFechar={() => setFolha(null)}
@@ -93,8 +115,8 @@ export default function ChatMotor({ motor, boasVindas, tema, corSite, celular }:
   if (!celular) return conversa;
   return (
     <MolduraCelular W={W} largura={celular.largura ?? 380} altura={celular.altura ?? 640}>
-      <TopoWhatsapp W={W} nome={celular.nome} subtitulo={celular.subtitulo ?? "online"} avatar={celular.avatar}
-        acoes={celular.aoFechar ? <button type="button" aria-label="Fechar chat" onClick={celular.aoFechar} style={{ background: "none", border: 0, color: W.texto, padding: 4 }}><X size={22} /></button> : null} />
+      <TopoWhatsapp W={W} nome={celular.nome} subtitulo={celular.subtitulo ?? textosChat().online} avatar={celular.avatar}
+        acoes={celular.aoFechar ? <button type="button" aria-label={textosChat().fechar} onClick={celular.aoFechar} style={{ background: "none", border: 0, color: W.texto, padding: 4 }}><X size={22} /></button> : null} />
       {conversa}
     </MolduraCelular>
   );
@@ -104,7 +126,7 @@ function MinhaMensagem({ W, it }: { W: PaletaWhatsapp; it: ItemChat }) {
   const e = it.entrada!;
   if (e.type === "location") return <BalaoWhatsapp W={W} meu hora={horaCurta(it.em)} visto anexo={{ type: "location", src: `${e.latitude},${e.longitude}` }} />;
   if (e.file) return <BalaoWhatsapp W={W} meu hora={horaCurta(it.em)} visto anexo={{ src: e.file, content_type: e.mime_type, name: e.nome_file }} />;
-  const texto = e.type_interactive === "nfm_reply" ? `📋 ${e.title || "Formulário enviado"}` : e.title || e.body;
+  const texto = e.type_interactive === "nfm_reply" ? `📋 ${e.title || textosChat().formEnviado}` : e.title || e.body;
   return <BalaoWhatsapp W={W} meu hora={horaCurta(it.em)} visto>{texto}</BalaoWhatsapp>;
 }
 
@@ -132,7 +154,7 @@ function MensagemMotor({ W, m, hora, ativa, aoResponder, aoLocalizar, aoAbrirFor
   }
   if (m.type === "location") return <BalaoWhatsapp W={W} hora={hora} anexo={{ type: "location", src: `${m.location?.latitude},${m.location?.longitude}` }} />;
   if (m.type === "template") return <BalaoWhatsapp W={W} hora={hora}>📄 {m.template?.name}</BalaoWhatsapp>;
-  if (m.type === "contacts") return <BalaoWhatsapp W={W} hora={hora}>👤 {m.contacts?.[0]?.name?.formatted_name || "Contato"}</BalaoWhatsapp>;
+  if (m.type === "contacts") return <BalaoWhatsapp W={W} hora={hora}>👤 {m.contacts?.[0]?.name?.formatted_name || textosChat().contato}</BalaoWhatsapp>;
   if (m.type !== "interactive") return null;
 
   const i = m.interactive || {};
@@ -145,7 +167,7 @@ function MensagemMotor({ W, m, hora, ativa, aoResponder, aoLocalizar, aoAbrirFor
     const rows = (i.action?.sections || []).flatMap((s: any) => s.rows || []);
     return (
       <>{balao}{caixa(<>
-        {botao(`☰ ${i.action?.button || "Ver opções"}`, () => setListaAberta((v) => !v), !ativa)}
+        {botao(`☰ ${i.action?.button || textosChat().verOpcoes}`, () => setListaAberta((v) => !v), !ativa)}
         {listaAberta && ativa ? (
           <div style={{ background: W.dela, borderRadius: 8, overflow: "hidden" }}>
             {rows.map((r: any) => (
@@ -160,11 +182,11 @@ function MensagemMotor({ W, m, hora, ativa, aoResponder, aoLocalizar, aoAbrirFor
       </>)}</>
     );
   }
-  if (i.type === "cta_url") return <>{balao}{caixa(botao(`🔗 ${i.action?.parameters?.display_text || "Abrir"}`, () => window.open(i.action?.parameters?.url, "_blank", "noopener")))}</>;
-  if (i.type === "location_request_message") return <>{balao}{caixa(botao("📍 Enviar localização", aoLocalizar, !ativa))}</>;
+  if (i.type === "cta_url") return <>{balao}{caixa(botao(`🔗 ${i.action?.parameters?.display_text || textosChat().abrir}`, () => window.open(i.action?.parameters?.url, "_blank", "noopener")))}</>;
+  if (i.type === "location_request_message") return <>{balao}{caixa(botao(textosChat().localizacao, aoLocalizar, !ativa))}</>;
   if (i.type === "flow") {
     const p = i.action?.parameters || {};
-    return <>{balao}{caixa(botao(p.flow_cta || "Abrir", () => aoAbrirFormulario({ token: p.flow_token, tela: p.flow_action_payload?.screen, dados: p.flow_action_payload?.data || {}, formulario: m.formulario, cta: p.flow_cta }), !ativa))}</>;
+    return <>{balao}{caixa(botao(p.flow_cta || textosChat().abrir, () => aoAbrirFormulario({ token: p.flow_token, tela: p.flow_action_payload?.screen, dados: p.flow_action_payload?.data || {}, formulario: m.formulario, cta: p.flow_cta }), !ativa))}</>;
   }
   return balao;
 }
@@ -172,6 +194,7 @@ function MensagemMotor({ W, m, hora, ativa, aoResponder, aoLocalizar, aoAbrirFor
 // Formulário do WhatsApp na página: telas e campos do formulário publicado (mesmas chaves do Flow); a Lista grande (formulário
 // do sistema) usa as opções que vieram na mensagem. A resposta volta como nfm_reply, igual à do WhatsApp.
 function FormularioSite({ W, folha, aoFechar, aoEnviar }: { W: PaletaWhatsapp; folha: Folha; aoFechar: () => void; aoEnviar: (respostas: Record<string, any>, resumo: string) => void }) {
+  const T = textosChat();
   const lista = !!folha.formulario?.sistema || folha.tela === "LISTA";
   const telas: any[] = lista ? [] : folha.formulario?.telas || [];
   const [tela, setTela] = useState(0);
@@ -186,17 +209,17 @@ function FormularioSite({ W, folha, aoFechar, aoEnviar }: { W: PaletaWhatsapp; f
   const muda = (k: string, v: any) => setVal((x) => ({ ...x, [k]: v }));
 
   return (
-    <div role="dialog" aria-label="Formulário" style={{ position: "absolute", inset: "18px 0 0 0", background: W.folha, borderTopLeftRadius: 16, borderTopRightRadius: 16, display: "flex", flexDirection: "column", boxShadow: `0 -4px 16px ${W.sombra}`, color: W.texto, zIndex: 5 }}>
+    <div role="dialog" aria-label={T.formulario} style={{ position: "absolute", inset: "18px 0 0 0", background: W.folha, borderTopLeftRadius: 16, borderTopRightRadius: 16, display: "flex", flexDirection: "column", boxShadow: `0 -4px 16px ${W.sombra}`, color: W.texto, zIndex: 5 }}>
       <div style={{ display: "flex", alignItems: "center", padding: "12px", borderBottom: `1px solid ${W.borda}` }}>
-        <button type="button" aria-label="Fechar" onClick={aoFechar} style={{ background: "none", border: 0, color: W.texto }}><X size={20} /></button>
-        <div style={{ flex: 1, textAlign: "center", fontWeight: 600 }}>{lista ? folha.dados?.titulo || "Escolha" : t?.titulo || folha.formulario?.nome || "Formulário"}</div>
+        <button type="button" aria-label={T.fecharForm} onClick={aoFechar} style={{ background: "none", border: 0, color: W.texto }}><X size={20} /></button>
+        <div style={{ flex: 1, textAlign: "center", fontWeight: 600 }}>{lista ? folha.dados?.titulo || T.escolha : t?.titulo || folha.formulario?.nome || T.formulario}</div>
         <span style={{ width: 20 }} />
       </div>
       <div style={{ flex: 1, overflowY: "auto", scrollbarWidth: "none", padding: "12px 16px" }}>
         {lista ? (
           <>
             {folha.dados?.texto ? <p style={{ fontSize: 13, color: W.suave }}>{folha.dados.texto}</p> : null}
-            {opcoes.length > 20 ? <input placeholder="Buscar" value={busca} onChange={(e) => setBusca(e.target.value)} style={{ ...inp, marginBottom: 8 }} /> : null}
+            {opcoes.length > 20 ? <input placeholder={T.buscar} value={busca} onChange={(e) => setBusca(e.target.value)} style={{ ...inp, marginBottom: 8 }} /> : null}
             {vistas.map((o) => (
               <label key={o.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 0", borderBottom: `1px solid ${W.borda}`, cursor: "pointer" }}>
                 <span style={{ fontSize: 14 }}>{o.title}{o.description ? <span style={{ display: "block", fontSize: 12, color: W.suave }}>{o.description}</span> : null}</span>
@@ -204,16 +227,16 @@ function FormularioSite({ W, folha, aoFechar, aoEnviar }: { W: PaletaWhatsapp; f
               </label>
             ))}
           </>
-        ) : !t ? <p>Formulário indisponível.</p> : (
+        ) : !t ? <p>{T.formIndisponivel}</p> : (
           <>
             {t.texto ? <p style={{ fontSize: 14, whiteSpace: "pre-wrap" }}>{t.texto}</p> : null}
             {(t.campos || []).map((c: any) => (
               <div key={c.chave || c.rotulo} style={{ marginBottom: 12 }}>
-                <div style={{ fontSize: 13, color: c.tipo === "aviso" ? W.texto : W.suave, marginBottom: 4, whiteSpace: "pre-wrap" }}>{c.rotulo}{c.tipo !== "aviso" && !c.obrigatorio ? " (opcional)" : ""}</div>
+                <div style={{ fontSize: 13, color: c.tipo === "aviso" ? W.texto : W.suave, marginBottom: 4, whiteSpace: "pre-wrap" }}>{c.rotulo}{c.tipo !== "aviso" && !c.obrigatorio ? T.opcional : ""}</div>
                 {c.tipo === "aviso" ? null
                   : c.tipo === "escolha" || c.tipo === "sim_nao" ? (
                     <select value={val[c.chave] ?? ""} onChange={(e) => muda(c.chave, e.target.value)} style={inp}>
-                      <option value="">Escolha</option>
+                      <option value="">{T.escolha}</option>
                       {(c.opcoes || []).map((o: any) => <option key={o.id} value={o.id}>{o.titulo}</option>)}
                     </select>
                   ) : c.tipo === "multipla" ? (c.opcoes || []).map((o: any) => (
@@ -231,11 +254,11 @@ function FormularioSite({ W, folha, aoFechar, aoEnviar }: { W: PaletaWhatsapp; f
         <button type="button" disabled={faltando}
           onClick={() => {
             if (!ultima) { setTela(tela + 1); return; }
-            const resumo = lista ? String(opcoes.find((o) => o.id === val.escolha)?.title ?? "") : folha.formulario?.nome || "Formulário enviado";
+            const resumo = lista ? String(opcoes.find((o) => o.id === val.escolha)?.title ?? "") : folha.formulario?.nome || T.formEnviado;
             aoEnviar(val, resumo);
           }}
           style={{ width: "100%", background: W.verde, color: "#fff", border: 0, borderRadius: 22, padding: "10px 0", fontWeight: 600, opacity: faltando ? 0.5 : 1 }}>
-          {lista ? "Confirmar" : t?.botao || (ultima ? "Enviar" : "Continuar")}
+          {lista ? T.confirmar : t?.botao || (ultima ? T.enviar : T.continuar)}
         </button>
       </div>
     </div>

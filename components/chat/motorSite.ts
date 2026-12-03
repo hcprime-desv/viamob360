@@ -28,8 +28,11 @@ export type MotorSite = {
  *   upload       sobe um arquivo e devolve o link público (Storage do site)
  *   garantirSessao  sessão anônima do Firebase Auth, se o site usa (opcional)
  *   chaveLocal   chave do navegador onde fica o contato do visitante ("00" + 13 dígitos — nunca é telefone, sem dado pessoal)
+ *   remetente    nome de quem fala (padrão "Visitante do site") — o Suporte dos painéis manda o nome do usuário logado
+ *   contexto     dados de quem chama enviados a cada mensagem (Suporte dos painéis: usuário, sistema, ambiente, empresa, cargo,
+ *                tela de origem) — o back-end guarda em contatos_contexto/{contato} e a ficha do atendimento mostra
  */
-export function criarMotorSite(p: { db: Firestore; tenant: string; upload: (f: File) => Promise<string>; garantirSessao?: () => Promise<unknown>; chaveLocal?: string }): MotorSite {
+export function criarMotorSite(p: { db: Firestore; tenant: string; upload: (f: File) => Promise<string>; garantirSessao?: () => Promise<unknown>; chaveLocal?: string; remetente?: () => string; contexto?: () => Record<string, any> }): MotorSite {
   const base = p.tenant.includes("/") ? p.tenant.replace(/^\/+|\/+$/g, "") : `dados/${p.tenant}`;
   const col = (c: string) => collection(p.db, `${base}/${c}`);
   const chave = p.chaveLocal || "chat_site_contato";
@@ -47,7 +50,11 @@ export function criarMotorSite(p: { db: Firestore; tenant: string; upload: (f: F
 
   const enviar = async (contato: string, e: EntradaChat) => {
     await sessao();
-    await addDoc(col("site_entrada"), { author: contato, senderName: "Visitante do site", ...e, processado: false, criado_em: Date.now() });
+    let contexto: Record<string, any> | undefined;
+    try { contexto = p.contexto?.(); } catch { contexto = undefined; }
+    // IDIOMAS (02/12/2026): o idioma da página (cookie `idioma-site` do seletor de bandeiras) vai junto — o back-end atende nele
+    const idioma = typeof document !== "undefined" ? (document.cookie.match(/(?:^|;\s*)idioma-site=(pt|en|es)/)?.[1] ?? null) : null;
+    await addDoc(col("site_entrada"), { author: contato, senderName: p.remetente?.() || "Visitante do site", ...e, ...(contexto ? { contexto } : {}), ...(idioma ? { idioma } : {}), processado: false, criado_em: Date.now() });
   };
 
   const enviarArquivo = async (contato: string, arquivo: File) => {

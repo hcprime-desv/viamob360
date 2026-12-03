@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // NEXT_DIST_DIR=.next-build: build de conferência sem derrubar o `next dev` que usa a .next (Render: sem a variável = .next)
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Tipos conferidos no `pnpm typecheck` da raiz (tsconfig.typecheck.json): o next build dos sites React 19 acusa erro FALSO
   // pelo @types/react 18 içado dos painéis (mesma solução do portal181 — CLAUDE.md).
   typescript: { ignoreBuildErrors: true },
